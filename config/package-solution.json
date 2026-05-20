@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "report-dashboard-client-side-solution",
+    "id": "77eb999b-386c-4fa2-8422-a5e32ed2b408",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.20.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "report-dashboard description"
+      },
+      "longDescription": {
+        "default": "report-dashboard description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "report-dashboard Feature",
+        "description": "The feature that activates elements of the report-dashboard solution.",
+        "id": "166db0b6-4c25-4359-8156-fd996f6a9be9",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/report-dashboard.sppkg"
+  }
+}

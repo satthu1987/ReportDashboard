@@ -1,0 +1,552 @@
+// =============================================
+// Color Variables
+// =============================================
+$bg-color: #faf8ef;
+$primary-color: #e49a6d;
+$primary-light: #5c5cb8;
+$badge-bg: #e8d5c8;
+$badge-text: #3d3d8f;
+$border-color: #d89b70;
+$tab-active-border: #3d3d8f;
+$disabled-color: #b0b0b0;
+$row-bg: #faf8ef;
+$status-gold: #c86e25;
+$status-grey: #999999;
+$white: #ffffff;
+$shadow-light: rgba(0, 0, 0, 0.05);
+
+// =============================================
+// Dashboard Container
+// =============================================
+.reportDashboard {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: $bg-color;
+  min-height: 400px;
+  padding: 0;
+}
+
+.dashboardContainer {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+// =============================================
+// Tabs
+// =============================================
+.tabsContainer {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid #e0dcc8;
+  margin-bottom: 16px;
+  padding: 0 8px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  color: $primary-light;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    color: $primary-color;
+    background-color: rgba(61, 61, 143, 0.04);
+  }
+}
+
+.activeTab {
+  color: $primary-color;
+  font-weight: 600;
+  border-bottom-color: $tab-active-border;
+}
+
+// =============================================
+// Filters
+// =============================================
+.filtersContainer {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 16px;
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filterLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: $primary-color;
+}
+
+.yearDropdown {
+  padding: 6px 32px 6px 12px;
+  font-size: 14px;
+  border: 2px solid $badge-bg;
+  border-radius: 6px;
+  background-color: $white;
+  color: $primary-color;
+  font-weight: 600;
+  cursor: pointer;
+  appearance: auto;
+  min-width: 90px;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+  }
+}
+
+.quarterButtons {
+  display: flex;
+  gap: 6px;
+}
+
+.quarterBtn {
+  padding: 6px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid $badge-bg;
+  border-radius: 6px;
+  background-color: $white;
+  color: $primary-color;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 44px;
+  text-align: center;
+
+  &:hover:not(:disabled) {
+    background-color: $badge-bg;
+    border-color: $primary-color;
+  }
+}
+
+.activeQuarter {
+  background-color: $badge-bg;
+  border-color: $primary-color;
+  color: $primary-color;
+}
+
+.disabledQuarter {
+  color: $disabled-color;
+  border-color: #e0e0e0;
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+// =============================================
+// Report List
+// =============================================
+.reportList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.reportRow {
+  display: flex;
+  align-items: center;
+  padding: 20px 16px;
+  background-color: $row-bg;
+  border-bottom: 2px solid $border-color;
+  transition: background-color 0.15s ease;
+  gap: 16px;
+
+  &:hover {
+    background-color: #c86e25;
+  }
+
+  &:last-child {
+    border-bottom: 2px solid $border-color;
+  }
+}
+
+// =============================================
+// Status Indicator
+// =============================================
+.statusIndicator {
+  flex: 0 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statusDot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background-color: $status-gold;
+}
+
+// =============================================
+// Report Date
+// =============================================
+.reportDate {
+  flex: 0 0 120px;
+  font-size: 14px;
+  color: $primary-color;
+  font-weight: 400;
+}
+
+// =============================================
+// Year & Quarter Badges
+// =============================================
+.yearBadge,
+.quarterBadge {
+  flex: 0 0 auto;
+  padding: 4px 14px;
+  background-color: $badge-bg;
+  color: $badge-text;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 4px;
+  text-align: center;
+  min-width: 40px;
+}
+
+.yearBadge {
+  min-width: 52px;
+}
+
+// =============================================
+// Report Info
+// =============================================
+.reportInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 24px;
+}
+
+.reportTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: $primary-color;
+}
+
+.reportSubLabel {
+  font-size: 13px;
+  color: $primary-light;
+  font-weight: 400;
+}
+
+// =============================================
+// Report Action (PDF View)
+// =============================================
+.reportAction {
+  flex: 0 0 100px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.viewLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: $primary-color;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: darken($primary-color, 15%);
+    text-decoration: underline;
+  }
+}
+
+.pdfIcon {
+  width: 22px;
+  height: 22px;
+  color: $primary-color;
+}
+
+.noFile {
+  font-size: 13px;
+  color: $disabled-color;
+  font-style: italic;
+}
+
+// =============================================
+// Loading & Empty States
+// =============================================
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+  color: $primary-color;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid $badge-bg;
+  border-top: 3px solid $primary-color;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: $primary-light;
+  font-size: 15px;
+  font-style: italic;
+}
+
+.monthButtons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap; // 12 buttons, allow wrap on small screens
+}
+
+.monthBtn {
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid $badge-bg;
+  border-radius: 6px;
+  background-color: $white;
+  color: $primary-color;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 46px;
+  text-align: center;
+
+  &:hover:not(:disabled) {
+    background-color: $badge-bg;
+    border-color: $primary-color;
+  }
+}
+
+.activeMonth {
+  background-color: $badge-bg;
+  border-color: $primary-color;
+  color: $primary-color;
+}
+
+.disabledMonth {
+  color: $disabled-color;
+  border-color: #e0e0e0;
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+
+// =============================================
+// Error
+// =============================================
+.errorMessage {
+  padding: 12px 16px;
+  background-color: #fde8e8;
+  color: #c0392b;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  border: 1px solid #f5c6cb;
+}
+
+// =============================================
+// Full-Width Section Support
+// =============================================
+:global {
+  .CanvasZone--fullWidth {
+    .reportDashboard {
+      max-width: 100%;
+    }
+  }
+}
+
+// =============================================
+// Card Grid (Quarterly Reports)
+// =============================================
+// Your new brand color
+$report-title-color: #C5451A;
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+
+.reportCard {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(197, 69, 26, 0.15);
+
+  background-color: #ffffff;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  min-height: 190px;
+  transition: all 0.2s ease;
+
+  // ✅ ADD these two lines
+  display: flex;
+  flex-direction: column;
+}
+
+
+// ✅ overlay for readability over image
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.86) 50%,
+    rgba(255, 255, 255, 0.92) 100%
+  );
+  pointer-events: none;
+}
+
+.clickableCard {
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+    border-color: rgba(197, 69, 26, 0.45);
+  }
+}
+
+// Keep content above overlay
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+  padding: 18px 18px 14px 18px;
+  display: flex;
+  flex-direction: column;
+
+  // ✅ CHANGE height: 100% to flex: 1
+  flex: 1;
+}
+
+
+.cardQuarterBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+
+  height: 10px;           // small pill like your screenshot
+  width: 34px;
+  background-color: #2f2f85;
+  border-radius: 20px;
+}
+
+// Title color change
+.cardTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: $report-title-color;   // ✅ #C5451A
+  line-height: 1.35;
+  margin-right: 44px; // keep space away from quarter badge
+}
+
+.cardSubLabel {
+  font-size: 13px;
+  color: rgba(0,0,0,0.55);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  padding-bottom: 16px;
+}
+
+// Footer: ✅ fix overlap
+.cardFooter {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-top: 1px solid rgba(0,0,0,0.10);
+  padding-top: 10px;
+}
+
+.cardDate {
+  font-size: 13px;
+  color: rgba(0,0,0,0.55);
+}
+
+// Right side contains year + pdf, never overlap
+.cardFooterRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cardYear {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: rgba(197, 69, 26, 0.12);
+  color: $report-title-color;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+}
+
+// PDF block aligned nicely
+.cardPdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: $report-title-color;
+  font-weight: 700;
+  font-size: 12px;
+
+  svg {
+    color: $report-title-color;
+  }
+}
+
+// responsive grid
+@media (max-width: 1200px) {
+  .cardGrid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .cardGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .cardGrid { grid-template-columns: 1fr; }
+}
